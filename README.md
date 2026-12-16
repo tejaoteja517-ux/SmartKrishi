@@ -69,7 +69,7 @@ pytest                        # offline tests
 ```
 - Groq key: console.groq.com (LLM + Whisper). The admin Agmarknet sync uses the official Agmarknet 2.0 last-week report and does not require a data.gov.in key.
 - First embedding call downloads the multilingual MiniLM model (~470 MB).
-- Kannada voice input uses browser speech recognition when available; MediaRecorder + the existing Groq Whisper endpoint is the fallback. Recognized text is placed in the input for editing before sending.
+- Voice input records with MediaRecorder and sends the clip to the Groq Whisper endpoint. The recognized text is placed in the input for editing before sending.
 
 ### 3. Frontend
 ```bash
@@ -78,7 +78,48 @@ npm install
 npm run dev                   # http://localhost:5173 (proxies /api → :8000)
 ```
 
-### 4. Make yourself an admin
+### 4. Prepare a private academic demo deployment (not deployed)
+
+No hosting provider is assumed and no deployment has been started. The project can be hosted as a FastAPI backend and a Vite static frontend, either on one host or separately.
+
+#### Apply the database schema
+
+- For a new Supabase project, run `supabase/schema.sql`.
+- For an existing project, apply any missing migrations in order. In particular, apply `supabase/migrations/20261216_farmer_district_access.sql` before using the demo farmer login.
+- Check the Supabase SQL editor for errors before deploying. Do not run destructive schema resets against a database containing data.
+
+#### Configure the backend service
+
+Set the backend working directory to `backend`, install `requirements.txt`, and use this production start command (no `--reload`):
+
+```bash
+python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+Set these variables in the hosting provider's secret/environment settings, not in Git:
+
+| Variable | Value |
+|---|---|
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_KEY` | Supabase service-role/secret key; backend only |
+| `GROQ_API_KEY` | Groq key for assistant generation and voice transcription |
+| `ADMIN_REGISTRATION_SECRET` | New private code for administrator registration |
+| `FARMER_SESSION_SECRET` | New random value of at least 32 characters; generate with `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `CORS_ORIGINS` | Exact frontend origin, e.g. `https://your-demo.example`; comma-separate origins only if needed |
+
+`SUPABASE_ANON_KEY` and the model settings can be copied from `backend/.env.example` if your setup uses them. Never put the service key, Groq key, or farmer-session secret in a frontend variable. Keep `.env` files out of commits.
+
+#### Configure the frontend
+
+Build the `frontend` directory with `npm ci` and `npm run build`; publish the generated `frontend/dist` directory. Set `VITE_API_URL` at build time to the backend's origin (for example `https://your-api.example`, with no trailing slash). If the host routes `/api` through the same origin as the frontend, leave it empty. Configure SPA fallback so routes such as `/dashboard` and `/schemes` serve `index.html`.
+
+Microphone access requires HTTPS on the deployed site. The backend health check is `https://your-api.example/api/health`.
+
+#### Keep the demo private
+
+The farmer name/district/phone flow is unverified demo access, not identity verification. Before sharing a deployment, enable the host's access restriction (such as an allowlist or host-provided access gate) for both the frontend and API. Do not treat the app's farmer login as a privacy or security boundary, and do not load real personal or sensitive farmer data into this demo.
+
+### 5. Make yourself an admin
 Register in the app, then in Supabase SQL editor:
 ```sql
 update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');
