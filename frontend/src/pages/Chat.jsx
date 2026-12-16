@@ -5,7 +5,7 @@ import { useT } from '../lib/i18n.js'
 import Header from '../components/Header.jsx'
 import Message from '../components/Message.jsx'
 import VoiceButton from '../components/VoiceButton.jsx'
-import { AGRI_HERO } from '../lib/cropImages.js'
+import { AGRI_HERO, findCropFromText } from '../lib/cropImages.js'
 
 export default function Chat() {
   const { lang } = useAuth()
@@ -17,15 +17,16 @@ export default function Chat() {
 
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }) }, [msgs, busy])
 
-  const addBot = (r) => setMsgs((m) => [...m, { role: 'bot', text: r.answer, answered: r.answered, sources: r.sources, audio: r.audio_base64 }])
+  const addBot = (r, crop) => setMsgs((m) => [...m, { role: 'bot', text: r.answer, answered: r.answered, sources: r.sources, audio: r.audio_base64, crop }])
   const addErr = (e) => setMsgs((m) => [...m, { role: 'bot', text: e.message }])
 
   async function ask(q) {
     const question = (q ?? text).trim()
     if (!question || busy) return
+    const crop = findCropFromText(question)
     setText(''); setBusy(true)
-    setMsgs((m) => [...m, { role: 'user', text: question }])
-    try { addBot(await api.ask(question, lang)) } catch (e) { addErr(e) } finally { setBusy(false) }
+    setMsgs((m) => [...m, { role: 'user', text: question, crop }])
+    try { addBot(await api.ask(question, lang), crop) } catch (e) { addErr(e) } finally { setBusy(false) }
   }
 
   async function transcribeVoice(blob) {
@@ -69,7 +70,6 @@ export default function Chat() {
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3">
           <VoiceButton
             onRecorded={transcribeVoice}
-            onTranscript={(value) => setText(value)}
             disabled={busy}
             labels={t}
           />

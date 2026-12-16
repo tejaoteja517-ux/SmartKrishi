@@ -25,6 +25,13 @@ async function request(path, { method = 'GET', body, form } = {}) {
   return res.json()
 }
 
+function audioExtension(type) {
+  return type.includes('mp4') ? 'm4a'
+    : type.includes('ogg') ? 'ogg'
+      : type.includes('wav') ? 'wav'
+        : 'webm'
+}
+
 export const api = {
   login: (email, password) => request('/api/auth/login', { method: 'POST', body: { email, password } }),
   farmerAccess: (data) => request('/api/auth/farmer/access', { method: 'POST', body: data }),
@@ -35,18 +42,14 @@ export const api = {
   ask: (question, language) => request('/api/query', { method: 'POST', body: { question, language, want_audio: true } }),
   askVoice: (blob, language) => {
     const form = new FormData()
-    const extension = blob.type.includes('mp4') ? 'm4a'
-      : blob.type.includes('ogg') ? 'ogg'
-        : blob.type.includes('wav') ? 'wav'
-          : 'webm'
-    form.append('audio', blob, `voice.${extension}`)
+    form.append('audio', blob, `voice.${audioExtension(blob.type)}`)
     form.append('language', language)
     form.append('want_audio', 'true')
     return request('/api/query/voice', { method: 'POST', form })
   },
   transcribe: (blob, language) => {
     const form = new FormData()
-    form.append('audio', blob, 'voice.webm')
+    form.append('audio', blob, `voice.${audioExtension(blob.type)}`)
     form.append('language', language)
     return request('/api/query/transcribe', { method: 'POST', form })
   },

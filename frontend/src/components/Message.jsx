@@ -64,7 +64,10 @@ export default function Message({ m, t }) {
   if (m.role === 'user') {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-krishi-600 px-4 py-2 text-white">{m.text}</div>
+        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-krishi-600 px-4 py-2 text-white">
+          {m.text}
+          {m.crop && <CropImage crop={m.crop} alt={m.crop} className="mt-2 h-28 w-full rounded-lg" />}
+        </div>
       </div>
     )
   }
@@ -79,8 +82,8 @@ export default function Message({ m, t }) {
           </span>
         )}
         <p className="whitespace-pre-wrap leading-relaxed">{body}</p>
-        {m.answered && m.sources?.[0]?.commodity && (
-          <CropImage crop={m.sources[0].commodity} alt={m.sources[0].commodity} className="mt-3 h-36 w-full rounded-lg" />
+        {(m.sources?.[0]?.commodity || m.crop) && (
+          <CropImage crop={m.sources?.[0]?.commodity || m.crop} alt={m.sources?.[0]?.commodity || m.crop} className="mt-3 h-36 w-full rounded-lg" />
         )}
         {m.answered && m.sources?.length > 0 && (
           <ul className="mt-2 space-y-0.5 border-t border-krishi-100 pt-2 text-xs text-slate-500">

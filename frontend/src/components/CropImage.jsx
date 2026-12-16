@@ -1,8 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CROP_IMAGES, getCropImage } from '../lib/cropImages.js'
 
 export default function CropImage({ crop, alt, className = '' }) {
   const [src, setSrc] = useState(getCropImage(crop))
+  useEffect(() => {
+    setSrc(getCropImage(crop))
+  }, [crop])
+
   return (
     <img
       src={src}
