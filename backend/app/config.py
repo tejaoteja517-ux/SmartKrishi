@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     supabase_service_key: str = ""
     supabase_anon_key: str = ""
     admin_registration_secret: str = ""
+    farmer_session_secret: str = ""
 
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"

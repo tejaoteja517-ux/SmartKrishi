@@ -25,6 +25,14 @@ export function AuthProvider({ children }) {
     return r.profile
   }, [])
 
+  const farmerAccess = useCallback(async (data) => {
+    const r = await api.farmerAccess(data)
+    tokenStore.set(r.access_token)
+    setUser(r.profile)
+    setLang(r.profile.preferred_language || 'kn')
+    return r.profile
+  }, [])
+
   const register = useCallback(async (data) => {
     const r = await api.register(data)
     if (!r.access_token || !r.profile) {
@@ -50,8 +58,8 @@ export function AuthProvider({ children }) {
   const logout = useCallback(() => { tokenStore.clear(); setUser(null) }, [])
 
   const value = useMemo(
-    () => ({ user, loading, lang, setLang, login, register, adminRegister, logout }),
-    [user, loading, lang, login, register, adminRegister, logout],
+    () => ({ user, loading, lang, setLang, login, farmerAccess, register, adminRegister, logout }),
+    [user, loading, lang, login, farmerAccess, register, adminRegister, logout],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

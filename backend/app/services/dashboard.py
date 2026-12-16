@@ -47,22 +47,21 @@ def build_options(rows: list[dict]) -> dict:
     }
 
 
-def fetch_options() -> dict:
+def fetch_options(district: Optional[str] = None) -> dict:
     try:
-        rows = get_supabase().rpc("dashboard_options", {}).execute().data or []
+        rows = get_supabase().rpc(
+            "dashboard_options", {"filter_district": district}
+        ).execute().data or []
         return build_options(rows)
     except Exception:
         try:
-            rows = (
-                get_supabase()
-                .table("market_records")
-                .select("district,market,commodity,record_date")
-                .eq("verified", True)
-                .in_("record_type", ["price", "arrival"])
-                .execute()
-                .data
-                or []
-            )
+            query = (get_supabase().table("market_records")
+                     .select("district,market,commodity,record_date")
+                     .eq("verified", True)
+                     .in_("record_type", ["price", "arrival"]))
+            if district:
+                query = query.eq("district", district)
+            rows = query.execute().data or []
             grouped = {}
             for row in rows:
                 key = (row.get("district") or "Unknown", row.get("market") or "", row.get("commodity") or "")

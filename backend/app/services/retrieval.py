@@ -12,7 +12,8 @@ from .embeddings import embed_query
 from .nlu import ParsedQuery
 
 
-def _search(vec: list[float], k: int, rtype: str | None, commodity: str | None, market: str | None) -> list[dict]:
+def _search(vec: list[float], k: int, rtype: str | None, commodity: str | None,
+            market: str | None, district: str | None) -> list[dict]:
     res = get_supabase().rpc(
         "match_records",
         {
@@ -21,6 +22,7 @@ def _search(vec: list[float], k: int, rtype: str | None, commodity: str | None, 
             "filter_type": rtype,
             "filter_commodity": commodity,
             "filter_market": market,
+            "filter_district": district,
         },
     ).execute()
     return [row for row in res.data if isinstance(row, dict)] if isinstance(res.data, list) else []
@@ -40,6 +42,8 @@ def _direct_retrieve(q: ParsedQuery, k: int) -> list[dict]:
         query = query.eq("commodity", q.commodity)
     if q.market:
         query = query.eq("market", q.market)
+    if q.district:
+        query = query.eq("district", q.district)
     if q.target_date:
         query = query.eq("record_date", q.target_date.isoformat())
     data = query.order("record_date", desc=True).limit(k).execute().data
@@ -49,6 +53,10 @@ def _direct_retrieve(q: ParsedQuery, k: int) -> list[dict]:
 
 def retrieve(q: ParsedQuery) -> list[dict]:
     k = get_settings().top_k
+    if q.intent in {"price", "arrival"}:
+        direct_rows = _direct_retrieve(q, k)
+        if direct_rows:
+            return direct_rows
     try:
         vec = embed_query(q.text)
     except Exception:
@@ -69,7 +77,7 @@ def retrieve(q: ParsedQuery) -> list[dict]:
         if key in seen:
             continue
         seen.add(key)
-        rows = _search(vec, k, rtype, commodity, market)
+        rows = _search(vec, k, rtype, commodity, market, q.district)
         if rows:
             return rows
     return _direct_retrieve(q, k)

@@ -60,6 +60,7 @@ def to_row(r: RecordIn) -> dict:
         "source_name": r.source_name,
         "source_url": r.source_url,
         "verified": r.verified,
+        "embedding": None,
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
 

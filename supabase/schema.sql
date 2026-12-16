@@ -13,6 +13,18 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+-- Demo farmer access is intentionally not phone-verified. Keep these records
+-- separate from Supabase Auth identities and never expose phone numbers in APIs.
+create table if not exists public.farmers (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  district text not null,
+  phone text not null unique,
+  preferred_language text not null default 'kn' check (preferred_language in ('kn','en')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
@@ -108,6 +120,8 @@ create unique index if not exists market_records_uniq
   on public.market_records (record_type, market, commodity, variety, record_date, title);
 create index if not exists market_records_filter
   on public.market_records (record_type, commodity, market, record_date desc);
+create index if not exists market_records_district_filter
+  on public.market_records (district, record_type, commodity, record_date desc);
 create index if not exists market_records_embedding
   on public.market_records using hnsw (embedding vector_cosine_ops);
 
@@ -131,7 +145,8 @@ create or replace function public.match_records(
   match_count int default 5,
   filter_type text default null,
   filter_commodity text default null,
-  filter_market text default null
+  filter_market text default null,
+  filter_district text default null
 ) returns table (
   id bigint, record_type text, commodity text, market text, district text,
   variety text, min_price numeric, max_price numeric, modal_price numeric,
@@ -150,6 +165,7 @@ create or replace function public.match_records(
     and (filter_type is null or r.record_type = filter_type)
     and (filter_commodity is null or lower(r.commodity) = lower(filter_commodity))
     and (filter_market is null or lower(r.market) = lower(filter_market))
+    and (filter_district is null or lower(r.district) = lower(filter_district))
   order by r.embedding <=> query_embedding
   limit match_count;
 $$;
@@ -157,6 +173,9 @@ $$;
 -- The FastAPI backend uses the service-role key (bypasses RLS). Lock the
 -- tables down so the public anon key cannot read or write them directly.
 alter table public.profiles enable row level security;
+alter table public.farmers enable row level security;
+revoke all on table public.farmers from public, anon, authenticated;
+grant all on table public.farmers to service_role;
 alter table public.data_sources enable row level security;
 alter table public.market_records enable row level security;
 alter table public.query_logs enable row level security;
@@ -167,7 +186,8 @@ grant select on public.market_records to anon, authenticated;
 grant select on public.data_sources to authenticated;
 grant insert on public.query_logs to authenticated;
 
-grant execute on function public.match_records(vector, integer, text, text, text) to anon, authenticated;
+revoke all on function public.match_records(vector, integer, text, text, text, text) from public, anon;
+grant execute on function public.match_records(vector, integer, text, text, text, text) to authenticated, service_role;
 
 drop policy if exists "own profile" on public.profiles;
 create policy "own profile" on public.profiles
@@ -233,12 +253,15 @@ $$;
 grant execute on function public.match_schemes(vector, integer) to anon, authenticated;
 
 -- Distinct district / APMC / crop combinations (+ available date range) for the dashboard filters
-create or replace function public.dashboard_options()
+drop function if exists public.dashboard_options();
+create or replace function public.dashboard_options(filter_district text default null)
 returns table (district text, market text, commodity text, min_date date, max_date date)
 language sql stable as $$
   select r.district, r.market, r.commodity, min(r.record_date), max(r.record_date)
   from public.market_records r
   where r.record_type in ('price','arrival') and r.verified and r.commodity <> '' and r.market <> ''
+    and (filter_district is null or r.district = filter_district)
   group by r.district, r.market, r.commodity;
 $$;
-grant execute on function public.dashboard_options() to anon, authenticated;
+revoke all on function public.dashboard_options(text) from public, anon;
+grant execute on function public.dashboard_options(text) to authenticated, service_role;

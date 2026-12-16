@@ -1,5 +1,6 @@
 """Authentication Service: farmer registration and login (Supabase Auth, JWT)."""
 
+from datetime import datetime, timezone
 from secrets import compare_digest
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -7,9 +8,51 @@ from fastapi import APIRouter, Depends, HTTPException
 from ..config import get_settings
 from ..db import get_service_supabase, get_supabase
 from ..deps import get_current_user
-from ..models import AdminRegisterIn, LoginIn, Profile, RegisterIn, TokenOut
+from ..farmer_sessions import issue_token, validate_configuration
+from ..models import AdminRegisterIn, FarmerAccessIn, LoginIn, Profile, RegisterIn, TokenOut
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+
+@router.post("/farmer/access", response_model=TokenOut)
+def farmer_access(body: FarmerAccessIn):
+    try:
+        validate_configuration()
+    except RuntimeError as e:
+        raise HTTPException(503, str(e))
+
+    try:
+        rows = (
+            get_service_supabase()
+            .table("farmers")
+            .upsert(
+                {
+                    "full_name": body.full_name,
+                    "district": body.district,
+                    "phone": body.phone,
+                    "preferred_language": body.preferred_language,
+                    "updated_at": datetime.now(timezone.utc).isoformat(),
+                },
+                on_conflict="phone",
+            )
+            .execute()
+            .data
+        )
+    except Exception as e:
+        raise HTTPException(503, f"Farmer access is unavailable: {e}")
+    if not rows or not isinstance(rows[0], dict) or not rows[0].get("id"):
+        raise HTTPException(502, "Farmer profile was not saved")
+
+    farmer_id = str(rows[0]["id"])
+    return TokenOut(
+        access_token=issue_token(farmer_id),
+        profile=Profile(
+            id=farmer_id,
+            full_name=body.full_name,
+            district=body.district,
+            preferred_language=body.preferred_language,
+        ),
+    )
 
 
 def _profile(user_id: str) -> Profile:

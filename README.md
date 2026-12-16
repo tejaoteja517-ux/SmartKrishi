@@ -52,6 +52,8 @@ and the system says "not available" instead of guessing.
    If `market_records` already exists, run `supabase/migrations/20261214_add_price_unit.sql` first.
 2. Copy URL, anon key and **service-role key** (Project settings → API). For quick testing, disable "Confirm email" under Auth.
 3. Set `ADMIN_REGISTRATION_SECRET` in `backend/.env` to a private code. The dedicated `/admin/login` page uses this code for administrator registration.
+4. Set `FARMER_SESSION_SECRET` to a random secret of at least 32 characters. Farmer phone access is an unverified academic-demo flow, not identity verification; keep administrator access on Supabase Auth.
+5. If the database was created from an earlier schema, run `supabase/migrations/20261216_farmer_district_access.sql` in the SQL editor before using the farmer demo login. Fresh databases get the same changes from `supabase/schema.sql`.
 
 ### 2. Backend
 ```bash

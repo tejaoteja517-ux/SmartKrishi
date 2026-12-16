@@ -104,6 +104,7 @@ def _row(s: dict) -> dict:
     row["aliases"] = s.get("aliases", [])
     row["review_notes"] = s.get("review_notes", [])
     row["content"] = build_content(s)
+    row["embedding"] = None
     row["updated_at"] = datetime.now(timezone.utc).isoformat()
     return row
 

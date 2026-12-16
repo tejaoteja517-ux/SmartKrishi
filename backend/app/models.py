@@ -1,7 +1,8 @@
 from datetime import date
+import re
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 Lang = Literal["kn", "en"]
 RecordType = Literal["price", "arrival", "auction", "notice"]
@@ -24,6 +25,30 @@ class AdminRegisterIn(RegisterIn):
 class LoginIn(BaseModel):
     email: str
     password: str
+
+
+class FarmerAccessIn(BaseModel):
+    full_name: str = Field(min_length=2, max_length=100)
+    district: str = Field(min_length=2, max_length=100)
+    phone: str
+    preferred_language: Lang = "kn"
+
+    @field_validator("full_name", "district")
+    @classmethod
+    def trim_required_text(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 2:
+            raise ValueError("must contain at least 2 characters")
+        return value
+
+    @field_validator("phone")
+    @classmethod
+    def normalize_indian_mobile(cls, value: str) -> str:
+        normalized = re.fullmatch(r"(?:\+?91[\s-]?)?([6-9](?:[\s-]?\d){9})", value.strip())
+        if not normalized:
+            raise ValueError("Enter a valid 10-digit Indian mobile number")
+        digits = normalized.group(1).replace(" ", "").replace("-", "")
+        return f"+91{digits}"
 
 
 class Profile(BaseModel):

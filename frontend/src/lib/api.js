@@ -27,6 +27,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
 
 export const api = {
   login: (email, password) => request('/api/auth/login', { method: 'POST', body: { email, password } }),
+  farmerAccess: (data) => request('/api/auth/farmer/access', { method: 'POST', body: data }),
   register: (data) => request('/api/auth/register', { method: 'POST', body: data }),
   adminRegister: (data) => request('/api/auth/admin/register', { method: 'POST', body: data }),
   me: () => request('/api/auth/me'),

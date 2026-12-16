@@ -13,6 +13,7 @@ TODAY = date(2026, 12, 11)
 def rec(**kw):
     base = dict(
         id=1, record_type="price", commodity="Tomato", market="Davangere", verified=True,
+        district="Davangere",
         source_name="Agmarknet", source_url="https://agmarknet.gov.in",
         record_date=TODAY, min_price=1200, max_price=2400, modal_price=1800,
         content="Price of Tomato at Davangere APMC", similarity=0.8,
@@ -42,6 +43,7 @@ def test_parse_english_variants():
     assert nlu.parse_query("arecanut arrival in Shimoga yesterday", today=TODAY).target_date == TODAY - timedelta(days=1)
     assert nlu.parse_query("any government scheme for ragi?").intent == "scheme"
     assert nlu.parse_query("new circular from APMC").intent == "notice"
+    assert nlu.parse_query("tomato price in Mysuru").district == "Mysuru"
 
 
 def test_agricultural_guidance_intents():
@@ -73,6 +75,8 @@ def test_verify_rejects_wrong_market_and_requested_date():
     assert verification.verify([rec()], q, 0.35, 7, TODAY).reason == "wrong_entity"
     q = nlu.parse_query("tomato price in Davangere yesterday", today=TODAY)
     assert verification.verify([rec()], q, 0.35, 7, TODAY).reason == "wrong_date"
+    q = nlu.parse_query("tomato price in Mysuru", today=TODAY)
+    assert verification.verify([rec()], q, 0.35, 7, TODAY).reason == "wrong_entity"
 
 
 def test_retrieve_uses_exact_fallback_when_vector_search_has_no_embedded_records(monkeypatch):
@@ -83,6 +87,54 @@ def test_retrieve_uses_exact_fallback_when_vector_search_has_no_embedded_records
     monkeypatch.setattr(retrieval, "_search", lambda *_args: [])
     monkeypatch.setattr(retrieval, "_direct_retrieve", lambda *_args: direct)
     assert retrieval.retrieve(q) is direct
+
+
+def test_price_retrieval_prefers_district_filtered_database_records(monkeypatch):
+    seen = []
+
+    class Query:
+        def select(self, *_args):
+            return self
+
+        def eq(self, key, value):
+            seen.append((key, value))
+            return self
+
+        def order(self, *_args, **_kwargs):
+            return self
+
+        def limit(self, _count):
+            return self
+
+        def execute(self):
+            return SimpleNamespace(data=[rec(district="Mandya", market="Mandya")])
+
+    class Database:
+        def table(self, _name):
+            return Query()
+
+    monkeypatch.setattr(retrieval, "get_supabase", lambda: Database())
+    monkeypatch.setattr(retrieval, "get_settings", lambda: SimpleNamespace(top_k=3))
+    monkeypatch.setattr(retrieval, "embed_query", lambda *_args: (_ for _ in ()).throw(AssertionError("embedding should not run")))
+    q = nlu.parse_query("tomato price")
+    q.district = "Mandya"
+
+    rows = retrieval.retrieve(q)
+
+    assert rows[0]["district"] == "Mandya"
+    assert ("district", "Mandya") in seen
+
+
+def test_record_upsert_clears_outdated_embedding_when_reembedding_fails():
+    record = RecordIn(
+        record_type="price",
+        commodity="Tomato",
+        market="Davangere",
+        record_date=TODAY,
+        modal_price=1800,
+        source_name="Agmarknet",
+    )
+    assert records.to_row(record)["embedding"] is None
 
 
 def test_old_notices_are_not_considered_stale():

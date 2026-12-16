@@ -22,6 +22,7 @@ class ParsedQuery:
     intent: str  # price | arrival | auction | notice | cultivation | fertilizer | pest | scheme
     commodity: Optional[str] = None
     market: Optional[str] = None
+    district: Optional[str] = None
     target_date: Optional[date] = None
     scheme_id: Optional[str] = None  # set when a known scheme is named
     aspect: str = "general"  # benefits | eligibility | apply | documents | general (scheme questions)
@@ -77,6 +78,18 @@ def parse_query(text: str, ui_language: Optional[Lang] = None, today: Optional[d
 
     scheme_id = find_scheme(low)
     intent = "scheme" if scheme_id else detect_intent(low)
+    market = _find_entity(low, MARKETS)
+    district = next(
+        (
+            market_district
+            for market_name, (market_kn, market_district, aliases) in MARKETS.items()
+            if market_name == market
+            or market_district.lower() in low
+            or market_kn in low
+            or any(alias.lower() in low for alias in aliases if alias)
+        ),
+        None,
+    )
     return ParsedQuery(
         text=text.strip(),
         language=language,
@@ -84,6 +97,7 @@ def parse_query(text: str, ui_language: Optional[Lang] = None, today: Optional[d
         scheme_id=scheme_id,
         aspect=detect_aspect(low) if intent == "scheme" else "general",
         commodity=_find_entity(low, COMMODITIES),
-        market=_find_entity(low, MARKETS),
+        market=market,
+        district=district,
         target_date=detect_date(low, today),
     )

@@ -12,7 +12,7 @@ from typing import Optional
 from ..config import get_settings
 from ..models import Lang, QueryOut, SourceCitation
 from . import composer, knowledge, llm, retrieval, schemes, speech, verification
-from .gazetteer import canonical_market
+from .gazetteer import MARKETS, canonical_market
 from .nlu import parse_query
 
 log = logging.getLogger("krishi.pipeline")
@@ -31,10 +31,18 @@ def answer_question(
 
     # 4. Understand query: language, intent, crop / market / date
     q = parse_query(question, ui_language)
+    if q.market:
+        q.district = q.district or MARKETS[q.market][1]
+    q.district = q.district or district
     if not q.market and district and any(
         phrase in question.lower() for phrase in ("my apmc", "my market", "ನನ್ನ ಎಪಿಎಂಸಿ", "ನನ್ನ ಮಾರುಕಟ್ಟೆ")
     ):
-        q.market = canonical_market(district)
+        q.market = next(
+            (market for market, (_, market_district, _) in MARKETS.items()
+             if market_district.casefold() == district.casefold()),
+            canonical_market(district),
+        )
+        q.district = q.district or district
 
     if q.intent == "scheme":
         return _answer_scheme(q, transcript, want_audio)

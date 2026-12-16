@@ -35,7 +35,7 @@ def stats():
     return {
         "records": count("market_records"),
         "verified_records": count("market_records", verified=True),
-        "users": count("profiles"),
+        "users": count("profiles") + count("farmers"),
         "queries": count("query_logs"),
         "unanswered_queries": count("query_logs", answered=False),
         "recent_queries": recent,

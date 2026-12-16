@@ -65,6 +65,9 @@ def verify(
         if q.market and (r.get("market") or "").lower() != q.market.lower():
             reason = "wrong_entity"
             continue
+        if q.district and (r.get("district") or "").lower() != q.district.lower():
+            reason = "wrong_entity"
+            continue
         if q.target_date and record_date != q.target_date:
             reason = "wrong_date"
             continue

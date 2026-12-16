@@ -13,7 +13,7 @@ function Field({ label, children }) {
 }
 
 export default function Dashboard() {
-  const { lang } = useAuth()
+  const { lang, user } = useAuth()
   const t = useT(lang)
   const nm = (map, k) => (lang === 'kn' && map[k]) || k
   const locale = lang === 'kn' ? 'kn-IN' : 'en-IN'
@@ -26,7 +26,7 @@ export default function Dashboard() {
 
   const [opts, setOpts] = useState(null)
   const [err, setErr] = useState('')
-  const [f, setF] = useState({ district: '', market: '', crop: '', end: '', days: 7 })
+  const [f, setF] = useState({ district: user?.role === 'farmer' ? user.district || '' : '', market: '', crop: '', end: '', days: 7 })
   const [data, setData] = useState(null)
   const [busy, setBusy] = useState(false)
 
@@ -80,10 +80,12 @@ export default function Dashboard() {
       <main className="mx-auto grid max-w-5xl gap-4 px-4 py-4">
         <section className="card grid grid-cols-2 gap-3 md:grid-cols-5" aria-label="Filters">
           <Field label={t.dDistrict}>
-            <select className="input" value={f.district} onChange={(e) => set({ district: e.target.value, market: '' })}>
-              <option value="">{t.all}</option>
-              {opts?.districts.map((d) => <option key={d.name} value={d.name}>{nm(KN_PLACE, d.name)}</option>)}
-            </select>
+            {user?.role === 'farmer'
+              ? <div className="input bg-slate-50">{nm(KN_PLACE, user.district || '')}</div>
+              : <select className="input" value={f.district} onChange={(e) => set({ district: e.target.value, market: '' })}>
+                  <option value="">{t.all}</option>
+                  {opts?.districts.map((d) => <option key={d.name} value={d.name}>{nm(KN_PLACE, d.name)}</option>)}
+                </select>}
           </Field>
           <Field label={t.dMarket}>
             <select className="input" value={f.market} onChange={(e) => set({ market: e.target.value })}>

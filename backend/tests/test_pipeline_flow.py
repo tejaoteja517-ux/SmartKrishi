@@ -6,6 +6,7 @@ import pytest
 from app.services import llm, pipeline, retrieval, speech
 
 REC = dict(id=1, record_type="price", commodity="Tomato", market="Davangere", verified=True,
+           district="Davangere",
            source_name="Agmarknet", source_url="https://agmarknet.gov.in", record_date=date.today(),
            min_price=1200, max_price=2400, modal_price=1800, similarity=0.8,
            content="Price of Tomato at Davangere APMC: modal Rs 1800 per quintal")
@@ -100,6 +101,40 @@ def test_my_apmc_uses_user_district(monkeypatch):
         "today tomato price in my APMC", district="Davangere", want_audio=False
     )
     assert out.answered and seen == ["Davangere"]
+
+
+def test_explicit_cross_district_query_does_not_change_default_session_district(monkeypatch):
+    mysuru_record = {**REC, "market": "Mysuru", "district": "Mysuru"}
+    seen = []
+
+    def retrieve(q):
+        seen.append((q.market, q.district))
+        return [mysuru_record]
+
+    monkeypatch.setattr(retrieval, "retrieve", retrieve)
+    monkeypatch.setattr(llm, "generate_answer", lambda *a: "Tomato price is Rs 1800 per quintal.")
+    out = pipeline.answer_question(
+        "tomato price in Mysuru", district="Mandya", want_audio=False
+    )
+
+    assert out.answered
+    assert seen == [("Mysuru", "Mysuru")]
+
+
+def test_query_without_explicit_district_uses_farmer_session_district(monkeypatch):
+    mandya_record = {**REC, "market": "Mandya", "district": "Mandya"}
+    seen = []
+
+    def retrieve(q):
+        seen.append(q.district)
+        return [mandya_record]
+
+    monkeypatch.setattr(retrieval, "retrieve", retrieve)
+    monkeypatch.setattr(llm, "generate_answer", lambda *a: "Tomato price is Rs 1800 per quintal.")
+    out = pipeline.answer_question("tomato price", district="Mandya", want_audio=False)
+
+    assert out.answered
+    assert seen == ["Mandya"]
 
 
 def test_llm_no_answer_token(monkeypatch):
