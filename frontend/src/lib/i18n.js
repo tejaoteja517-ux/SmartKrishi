@@ -1,0 +1,85 @@
+export const KN_CROP = {
+  Tomato: 'ಟೊಮೆಟೊ', Onion: 'ಈರುಳ್ಳಿ', Potato: 'ಆಲೂಗಡ್ಡೆ', Arecanut: 'ಅಡಿಕೆ', Paddy: 'ಭತ್ತ',
+  Ragi: 'ರಾಗಿ', Maize: 'ಮೆಕ್ಕೆಜೋಳ', Jowar: 'ಜೋಳ', Cotton: 'ಹತ್ತಿ', Coconut: 'ತೆಂಗಿನಕಾಯಿ',
+  'Dry Chillies': 'ಒಣ ಮೆಣಸಿನಕಾಯಿ', Groundnut: 'ಶೇಂಗಾ', Tur: 'ತೊಗರಿ', 'Bengal Gram': 'ಕಡಲೆ',
+  Sunflower: 'ಸೂರ್ಯಕಾಂತಿ', Banana: 'ಬಾಳೆಹಣ್ಣು', Ginger: 'ಶುಂಠಿ', Cabbage: 'ಎಲೆಕೋಸು',
+  Brinjal: 'ಬದನೆಕಾಯಿ',
+}
+
+export const KN_PLACE = {
+  Davangere: 'ದಾವಣಗೆರೆ', Bengaluru: 'ಬೆಂಗಳೂರು', 'Bengaluru Urban': 'ಬೆಂಗಳೂರು ನಗರ',
+  Hubballi: 'ಹುಬ್ಬಳ್ಳಿ', Dharwad: 'ಧಾರವಾಡ', Shivamogga: 'ಶಿವಮೊಗ್ಗ', Mysuru: 'ಮೈಸೂರು',
+  Belagavi: 'ಬೆಳಗಾವಿ', Hassan: 'ಹಾಸನ', Tumakuru: 'ತುಮಕೂರು', Chitradurga: 'ಚಿತ್ರದುರ್ಗ',
+  Haveri: 'ಹಾವೇರಿ', Ballari: 'ಬಳ್ಳಾರಿ', Raichur: 'ರಾಯಚೂರು', Kalaburagi: 'ಕಲಬುರಗಿ',
+  Vijayapura: 'ವಿಜಯಪುರ', Mangaluru: 'ಮಂಗಳೂರು', 'Dakshina Kannada': 'ದಕ್ಷಿಣ ಕನ್ನಡ',
+  Mandya: 'ಮಂಡ್ಯ', Kolar: 'ಕೋಲಾರ', Chikkamagaluru: 'ಚಿಕ್ಕಮಗಳೂರು', Unknown: 'ತಿಳಿದಿಲ್ಲ',
+}
+
+export const KN_SOURCE = {
+  Agmarknet: 'ಅಗ್ಮಾರ್ಕ್‌ನೆಟ್', 'Karnataka APMC': 'ಕರ್ನಾಟಕ ಎಪಿಎಂಸಿ',
+  'Government Notices': 'ಸರ್ಕಾರಿ ಪ್ರಕಟಣೆಗಳು', 'e-NAM': 'ಇ-ನಾಮ್',
+}
+
+// UI strings in Kannada (default for farmers) and English.
+export const STRINGS = {
+  kn: {
+    appName: 'ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಆಕ್ಸೆಸ್',
+    tagline: 'ಮಾರುಕಟ್ಟೆ ಬೆಲೆ, ಆವಕ ಮತ್ತು ಹರಾಜು ಮಾಹಿತಿ — ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ',
+    email: 'ಇಮೇಲ್', password: 'ಪಾಸ್‌ವರ್ಡ್', name: 'ಪೂರ್ಣ ಹೆಸರು', district: 'ಜಿಲ್ಲೆ',
+    login: 'ಲಾಗಿನ್', register: 'ನೋಂದಣಿ', logout: 'ಲಾಗೌಟ್',
+    noAccount: 'ಖಾತೆ ಇಲ್ಲವೇ?', haveAccount: 'ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?',
+    askPlaceholder: 'ಉದಾ: ಇಂದು ದಾವಣಗೆರೆಯಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಎಷ್ಟು?',
+    send: 'ಕೇಳಿ', speak: 'ಮಾತನಾಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', listening: 'ಆಲಿಸುತ್ತಿದ್ದೇನೆ…',
+    thinking: 'ಹುಡುಕುತ್ತಿದ್ದೇನೆ…', welcome: 'ನಮಸ್ಕಾರ! ಬೆಲೆ, ಆವಕ, ಹರಾಜು ಸಮಯ ಅಥವಾ ಸರ್ಕಾರಿ ಸೂಚನೆಗಳ ಬಗ್ಗೆ ಕೇಳಿ.',
+    source: 'ಮೂಲ', updated: 'ನವೀಕರಿಸಿದ ದಿನಾಂಕ', verified: 'ಪರಿಶೀಲಿತ ಮಾಹಿತಿ', notVerified: 'ಪರಿಶೀಲಿತ ಮಾಹಿತಿ ಇಲ್ಲ',
+    you: 'ನೀವು', play: 'ಉತ್ತರ ಕೇಳಿ', pause: 'ವಿರಾಮ', micDenied: 'ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನೀಡಿ.',
+    secureContextRequired: 'ಮೈಕ್ರೊಫೋನ್‌ಗಾಗಿ localhost ಅಥವಾ HTTPS ಬಳಸಿ.',
+    recordingUnsupported: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ದಾಖಲಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ. Chrome ಅಥವಾ Edge ಬಳಸಿ.',
+    recordingFailed: 'ಧ್ವನಿ ದಾಖಲಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    speechFailed: 'ಧ್ವನಿಯನ್ನು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಮಾತನಾಡಿ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ.',
+    audioUnavailable: 'ಈ ಉತ್ತರಕ್ಕೆ ಧ್ವನಿ ಸಿದ್ಧಪಡಿಸಲಾಗಲಿಲ್ಲ.',
+    playbackFailed: 'ಧ್ವನಿ ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಪಠ್ಯ ಓದಿ.', admin: 'ನಿರ್ವಾಹಕ',
+    navChat: 'ಸಹಾಯಕ', navDash: 'ಮಾರುಕಟ್ಟೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್', navSchemes: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
+    dDistrict: 'ಜಿಲ್ಲೆ', dMarket: 'ಎಪಿಎಂಸಿ', dCrop: 'ಬೆಳೆ', dDate: 'ದಿನಾಂಕ', dDays: 'ದಿನಗಳು', all: 'ಎಲ್ಲಾ',
+    dModal: 'ಸರಾಸರಿ ದರ', dMin: 'ಕನಿಷ್ಠ', dMax: 'ಗರಿಷ್ಠ', dArrival: 'ಆವಕ (ಕ್ವಿಂಟಾಲ್)', dChange: 'ಹಿಂದಿನ ದಿನಕ್ಕಿಂತ',
+    dTrend: 'ಬೆಲೆ ಪ್ರವೃತ್ತಿ (₹/ಕ್ವಿಂಟಾಲ್)', dArrivals: 'ದಿನವಾರು ಆವಕ', dCompare: 'ಎಪಿಎಂಸಿಗಳ ಹೋಲಿಕೆ', dTable: 'ದಿನವಾರು ದರಗಳು',
+    dNoData: 'ಈ ಆಯ್ಕೆಗೆ ಮಾಹಿತಿ ಇಲ್ಲ. ಬೇರೆ ಜಿಲ್ಲೆ, ಎಪಿಎಂಸಿ ಅಥವಾ ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ.', dOld: 'ಇತ್ತೀಚಿನ ದರ', dDaysOld: 'ದಿನಗಳ ಹಿಂದಿನದು',
+    dPerQ: '₹ ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್', variety: 'ತಳಿ',
+    sCentral: 'ಕೇಂದ್ರ ಸರ್ಕಾರ', sState: 'ಕರ್ನಾಟಕ ಸರ್ಕಾರ', sBenefits: 'ಪ್ರಯೋಜನಗಳು', sEligible: 'ಯಾರು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು',
+    sApply: 'ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ', sDocs: 'ಬೇಕಾದ ದಾಖಲೆಗಳು', sDepartment: 'ಇಲಾಖೆ', sMissing: 'ಈ ವಿವರ ಇನ್ನೂ ಪರಿಶೀಲಿತ ಮಾಹಿತಿಯಲ್ಲಿ ಇಲ್ಲ. ಅಧಿಕೃತ ಜಾಲತಾಣ ನೋಡಿ.',
+    sOfficial: 'ಅಧಿಕೃತ ಜಾಲತಾಣ', sChecked: 'ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ', sAsk: 'ಸಹಾಯಕನಲ್ಲಿ ಕೇಳಿ', sHelpline: 'ಸಹಾಯವಾಣಿ', sSearch: 'ಯೋಜನೆ ಹುಡುಕಿ',
+    voiceSpeak: 'ಯೋಜನೆಯ ಮಾಹಿತಿ ಕೇಳಿ', voiceStop: 'ಧ್ವನಿ ನಿಲ್ಲಿಸಿ', voiceSpeaking: 'ಧ್ವನಿ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…', voiceFailed: 'ಈ ಯೋಜನೆಯ ಧ್ವನಿ ಸಿದ್ಧಪಡಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    examples: ['ದಾವಣಗೆರೆಯಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಎಷ್ಟು?', 'ಶಿವಮೊಗ್ಗದಲ್ಲಿ ಅಡಿಕೆ ದರ ಇಂದು', 'ದಾವಣಗೆರೆ ಎಪಿಎಂಸಿ ಹರಾಜು ಸಮಯ', 'PM-KISAN ಅರ್ಹತೆ ಏನು?'],
+  },
+  en: {
+    appName: 'Smart Krishi Access',
+    tagline: 'Market prices, arrivals and auction information in your language',
+    email: 'Email', password: 'Password', name: 'Full name', district: 'District',
+    login: 'Log in', register: 'Register', logout: 'Log out',
+    noAccount: "Don't have an account?", haveAccount: 'Already have an account?',
+    askPlaceholder: 'e.g. What is the tomato price in Davangere today?',
+    send: 'Ask', speak: 'Speak', stop: 'Stop', listening: 'Listening…',
+    thinking: 'Searching…', welcome: 'Hello! Ask about prices, arrivals, auction timings or government notices.',
+    source: 'Source', updated: 'Updated', verified: 'Verified information', notVerified: 'No verified information',
+    you: 'You', play: 'Listen to answer', pause: 'Pause', micDenied: 'Allow microphone access.',
+    secureContextRequired: 'Use localhost or HTTPS to access the microphone.',
+    recordingUnsupported: 'Audio recording is not supported in this browser. Try Chrome or Edge.',
+    recordingFailed: 'Could not record audio. Please try again.',
+    speechFailed: 'Could not recognize the speech. Try again or type your question.',
+    audioUnavailable: 'Audio is not available for this answer.',
+    playbackFailed: 'Audio could not be played. Try again or read the text above.', admin: 'Admin',
+    navChat: 'Assistant', navDash: 'Market dashboard', navSchemes: 'Government schemes',
+    dDistrict: 'District', dMarket: 'APMC', dCrop: 'Crop', dDate: 'Date', dDays: 'Days', all: 'All',
+    dModal: 'Modal price', dMin: 'Min', dMax: 'Max', dArrival: 'Arrivals (quintals)', dChange: 'vs previous day',
+    dTrend: 'Price trend (Rs per quintal)', dArrivals: 'Arrivals by day', dCompare: 'APMC comparison', dTable: 'Daily prices',
+    dNoData: 'No data for this selection. Try another district, APMC or date.', dOld: 'Latest price', dDaysOld: 'days old',
+    dPerQ: 'Rs per quintal', variety: 'Variety',
+    sCentral: 'Central government', sState: 'Karnataka government', sBenefits: 'Benefits', sEligible: 'Who can apply',
+    sApply: 'How to apply', sDocs: 'Documents needed', sDepartment: 'Department', sMissing: 'This detail is not in our verified data yet. See the official website.',
+    sOfficial: 'Official website', sChecked: 'Checked on', sAsk: 'Ask the assistant', sHelpline: 'Helpline', sSearch: 'Search schemes',
+    voiceSpeak: 'Listen to scheme details', voiceStop: 'Stop audio', voiceSpeaking: 'Preparing audio…', voiceFailed: 'Could not prepare scheme audio. Please try again.',
+    examples: ['Tomato price in Davangere today?', 'Arecanut rate in Shivamogga', 'Auction timing at Davangere APMC', 'How do I apply for crop insurance (PMFBY)?'],
+  },
+}
+
+export const useT = (lang) => ({ ...(STRINGS[lang] || STRINGS.kn), language: STRINGS[lang] ? lang : 'kn' })

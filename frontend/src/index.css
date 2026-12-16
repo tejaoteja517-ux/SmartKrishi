@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-krishi-50 text-slate-800 antialiased; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition disabled:opacity-50; }
+.btn-primary { @apply bg-krishi-600 text-white hover:bg-krishi-700; }
+.btn-ghost { @apply border border-krishi-200 bg-white text-krishi-700 hover:bg-krishi-50; }
+.card { @apply rounded-xl border border-krishi-200 bg-white p-4 shadow-sm; }
+.input { @apply w-full rounded-lg border border-krishi-200 bg-white px-3 py-2 outline-none focus:border-krishi-500 focus:ring-2 focus:ring-krishi-100; }
+.agri-hero { @apply bg-cover bg-center; }
+.farmer-auth-page,
+.admin-auth-page,
+.farmer-app-page,
+.admin-market-page {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.farmer-app-page {
+  background-attachment: fixed;
+}
+.admin-market-page {
+  background-attachment: fixed;
+}

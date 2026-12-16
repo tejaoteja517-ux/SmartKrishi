@@ -1,0 +1,63 @@
+{
+  "source_name": "Karnataka Agriculture Department",
+  "source_url": "https://agriculture.karnataka.gov.in/",
+  "last_checked": "2026-12-14",
+  "general": {
+    "cultivation": {
+      "cultivation_en": "Use healthy seed, well-drained soil and the recommended spacing for your crop. Follow local rainfall and irrigation advice, and consult your nearest Raitha Samparka Kendra for the exact variety and schedule.",
+      "cultivation_kn": "ಉತ್ತಮ ಬೀಜ, ನೀರು ಹರಿದು ಹೋಗುವ ಮಣ್ಣು ಮತ್ತು ಬೆಳೆಗೆ ಸೂಕ್ತ ಅಂತರ ಬಳಸಿ. ಸ್ಥಳೀಯ ಮಳೆ, ನೀರಾವರಿ ಸಲಹೆ ಅನುಸರಿಸಿ; ಸೂಕ್ತ ತಳಿ ಮತ್ತು ಕೆಲಸದ ದಿನಚರಿ জানতে ಹತ್ತಿರದ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರಕ್ಕೆ ಕೇಳಿ."
+    },
+    "fertilizer": {
+      "fertilizer_en": "Test soil before applying fertilizer. Apply well-decomposed farmyard manure and split nitrogen as recommended for your crop and soil; avoid excess fertilizer.",
+      "fertilizer_kn": "ರಸಗೊಬ್ಬರ ಹಾಕುವ ಮೊದಲು ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ. ಚೆನ್ನಾಗಿ decomposition ಆದ ಗೋबर ಸಾರು ಮತ್ತು ಬೆಳೆಗೆ ಸೂಕ್ತ ನೈಟ್ರೋಜನ್ ಅನ್ನು ಭಾಗಗಳಾಗಿ ಹಾಕಿ; ಹೆಚ್ಚುವರಿ ರಸಗೊಬ್ಬರ ತಪ್ಪಿಸಿ."
+    },
+    "pest": {
+      "pest_en": "Inspect the crop regularly and identify the pest before treatment. Use pheromone traps or neem-based products where suitable, follow the label, and contact the local agriculture officer for severe infestation.",
+      "pest_kn": "ಬೆಳೆಯನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ, ಕೀಟವನ್ನು ಗುರುತಿಸಿ ನಂತರ ಚಿಕಿತ್ಸೆ ಮಾಡಿ. ಸೂಕ್ತವಾದರೆ pheromone ಫಂದೆ ಅಥವಾ neem ಉತ್ಪನ್ನ ಬಳಸಿ, ಲೇಬಲ್ ಅನುಸರಿಸಿ; ಕೀಟ ಹೆಚ್ಚಿದ್ದರೆ ಸ್ಥಳೀಯ ಕೃಷಿಾಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    }
+  },
+  "crops": {
+    "Tomato": {
+      "cultivation": {
+        "cultivation_en": "Tomato grows best in well-drained loam. Raise seedlings in nursery, transplant at 25-30 days on raised beds, keep about 60 x 45 cm spacing, stake tall varieties and irrigate regularly without waterlogging.",
+        "cultivation_kn": "ಟೊಮೆಟೊಗೆ ನೀರು ಹರಿದು ಹೋಗುವ ಲೋಮ್ ಮಣ್ಣು ಸೂಕ್ತ. ನರ್ಸರಿಯಲ್ಲಿ ಚারা ಬೆಳೆಸಿ 25-30 ದಿನಗಳಲ್ಲಿ raised bed ಗೆ ನಾಟಿ ಮಾಡಿ; ಸುಮಾರು 60 x 45 cm ಅಂತರ ಇಡಿ, ಎತ್ತರದ ತಳಿಗೆ ಬೆಂಬಲ ನೀಡಿ ಮತ್ತು ನೀರು ನಿಂತುಹೋಗದಂತೆ ಹನಿ ನೀರಾವರಿ ಮಾಡಿ."
+      },
+      "fertilizer": {
+        "fertilizer_en": "Apply 25 tonnes of well-decomposed farmyard manure per hectare. A common NPK recommendation is 120:80:50 kg per hectare; apply phosphorus and potash at planting and split nitrogen into two or three doses.",
+        "fertilizer_kn": "ಪ್ರತಿ ಹೆಕ್ಟೇರಿಗೆ 25 ಟನ್ ಚೆನ್ನಾಗಿ decomposition ಆದ ಗೋबर ಸಾರು ಹಾಕಿ. ಸಾಮಾನ್ಯ NPK ಶಿಫಾರಸು 120:80:50 kg/hectare; ಫಾಸ್ಫರಸ್ ಮತ್ತು ಪೊಟಾಶ್ ನಾಟಿ ಸಮಯದಲ್ಲಿ, ನೈಟ್ರೋಜನ್ ಅನ್ನು 2-3 ಭಾಗವಾಗಿ ಹಾಕಿ."
+      },
+      "pest": {
+        "pest_en": "Monitor for fruit borer, aphids and whiteflies. Use pheromone traps for fruit borer and neem oil 5 ml per litre where suitable; remove severely infested fruits and follow the pesticide label.",
+        "pest_kn": "ಹಣ್ಣು ಹುಳು, aphid ಮತ್ತು whitefly ಮೇಲೆ ಗಮನವಿಡಿ. ಹಣ್ಣು ಹುಳಿಗೆ pheromone ಫಂದೆ ಮತ್ತು ಸೂಕ್ತವಾದರೆ neem oil 5 ml/litre ಬಳಸಿ; ತೀವ್ರವಾಗಿ ಸೋಂಕಿತ ಹಣ್ಣು ತೆಗೆದುಹಾಕಿ ಮತ್ತು pesticide ಲೇಬಲ್ ಅನುಸರಿಸಿ."
+      }
+    },
+    "Paddy": {
+      "cultivation": {
+        "cultivation_en": "Prepare a level puddled field, transplant healthy seedlings at 20-25 days with 20 x 15 cm spacing, and keep a shallow water layer after establishment. Drain before harvest.",
+        "cultivation_kn": "ಭತ್ತದ ಹಾಸುಭೂಮಿ ಸಮನಾಗಿ ತಯಾರಿಸಿ, ಆರೋಗ್ಯಕರ ಚಾರೆಯನ್ನು 20-25 ದಿನಗಳಲ್ಲಿ 20 x 15 cm ಅಂತರದಲ್ಲಿ ನಾಟಿ ಮಾಡಿ; ನೆಟ್ಟ ನಂತರ ಸಣ್ಣ ನೀರಿನ ಪದರ ಇರಿಸಿ. ಕೊಯ್ಲು ಮೊದಲು ನೀರು ತೆಗೆದುಹಾಕಿ."
+      },
+      "fertilizer": {
+        "fertilizer_en": "Apply 10 tonnes of farmyard manure per hectare. A common NPK recommendation is 100:50:50 kg per hectare; apply full phosphorus and potash and split nitrogen at planting, tillering and panicle initiation.",
+        "fertilizer_kn": "ಪ್ರತಿ ಹೆಕ್ಟೇರಿಗೆ 10 ಟನ್ ಗೋबर ಸಾರು ಹಾಕಿ. ಸಾಮಾನ್ಯ NPK ಶಿಫಾರಸು 100:50:50 kg/hectare; ಫಾಸ್ಫರಸ್ ಮತ್ತು ಪೊಟಾಶ್ ಪೂರ್ಣವಾಗಿ, ನೈಟ್ರೋಜನ್ ನಾಟಿ, tillering ಮತ್ತು panicle initiation ಸಮಯದಲ್ಲಿ ಭಾಗಿಸಿ."
+      },
+      "pest": {
+        "pest_en": "Watch for stem borer and brown planthopper. Use pheromone traps for stem borer, avoid excess nitrogen, keep field bunds clean and use a recommended control only after checking the threshold.",
+        "pest_kn": "Stem borer ಮತ್ತು brown planthopper ಗಮನಿಸಿ. stem borer ಗೆ pheromone ಫಂದೆ ಬಳಸಿ, excess nitrogen ತಪ್ಪಿಸಿ, ಗದ್ದೆಯ ಮೇರೆ ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು threshold ಪರಿಶೀಲಿಸಿದ ನಂತರ ಶಿಫಾರಸು ಮಾಡಿದ ನಿಯಂತ್ರಣ ಬಳಸಿ."
+      }
+    },
+    "Coconut": {
+      "cultivation": {
+        "cultivation_en": "Plant seedlings in 1 x 1 x 1 metre pits at about 7.5 x 7.5 metre spacing in a well-drained site. Provide mulch, basin irrigation and protect young palms from drought and waterlogging.",
+        "cultivation_kn": "ತೆಂಗಿನಕಾಯಿ ಚಾರೆಯನ್ನು 1 x 1 x 1 meter ಗುದ್ದೆಯಲ್ಲಿ ಸುಮಾರು 7.5 x 7.5 meter ಅಂತರದಲ್ಲಿ ನಾಟಿ ಮಾಡಿ. ನೀರು ಹರಿದು ಹೋಗುವ ಸ್ಥಳ ಬಳಸಿ, mulch, basin irrigation ನೀಡಿ; young palms ಗೆ drought ಮತ್ತು waterlogging ತಪ್ಪಿಸಿ."
+      },
+      "fertilizer": {
+        "fertilizer_en": "For a mature palm, apply about 50 kg farmyard manure yearly and a common NPK dose of 500 g nitrogen, 320 g phosphorus and 1200 g potash per palm per year, split into two applications.",
+        "fertilizer_kn": "ಮature palm ಗೆ ವರ್ಷಕ್ಕೆ ಸುಮಾರು 50 kg ಗೋಬರ ಸಾರು ಮತ್ತು ಸಾಮಾನ್ಯ NPK 500 g nitrogen, 320 g phosphorus ಮತ್ತು 1200 g potash/palm/year ಎರಡು ಭಾಗವಾಗಿ ಹಾಕಿ."
+      },
+      "pest": {
+        "pest_en": "Inspect crowns and trunks for rhinoceros beetle and red palm weevil. Use pheromone traps, keep pits and trunks clean, apply neem cake to the basin and contact the local officer for severe infestation.",
+        "pest_kn": "Crown ಮತ್ತು trunk ನಲ್ಲಿ rhinoceros beetle ಮತ್ತು red palm weevil ನೋಡಿರಿ. pheromone traps, clean pits/trunks, basin ಗೆ neem cake ಬಳಸಿ; severe infestation ಗೆ ಸ್ಥಳೀಯ ಅಧಿಕಾರಿ ಸಂಪರ್ಕಿಸಿ."
+      }
+    }
+  }
+}
