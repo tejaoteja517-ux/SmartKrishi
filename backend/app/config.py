@@ -21,7 +21,6 @@ class Settings(BaseSettings):
     min_similarity: float = 0.35
     max_price_age_days: int = 7
 
-    datagov_api_key: str = ""
     cors_origins: str = "http://localhost:5173"
 
     @property

@@ -68,6 +68,7 @@ python import_csv.py your_prices.csv --dry-run   # check your CSV, then run agai
 pytest                        # offline tests
 ```
 - Groq key: console.groq.com (LLM + Whisper). The admin Agmarknet sync uses the official Agmarknet 2.0 last-week report and does not require a data.gov.in key.
+- Farmer assistant answers are based on verified records retrieved from Supabase. The API-key-based data.gov.in ingestion path is disabled; use the admin sync or CSV import to populate Supabase.
 - First embedding call downloads the multilingual MiniLM model (~470 MB).
 - Voice input records with MediaRecorder and sends the clip to the Groq Whisper endpoint. The recognized text is placed in the input for editing before sending.
 

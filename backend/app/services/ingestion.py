@@ -10,16 +10,12 @@ from typing import Optional
 
 import httpx
 
-from ..config import get_settings
-from ..db import get_supabase
 from ..models import RecordIn
 from .gazetteer import MARKETS, canonical_commodity, canonical_market
 from .records import upsert_records
 
 log = logging.getLogger("krishi.ingest")
 
-RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
-API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 SOURCE_NAME = "Agmarknet"
 SOURCE_URL = "https://agmarknet.gov.in"
 AGMARKNET_API_BASE = "https://api.agmarknet.gov.in/v1/"
@@ -79,16 +75,6 @@ def normalise(row: dict) -> Optional[RecordIn]:
         source_url=SOURCE_URL,
         verified=True,  # official government feed
     )
-
-
-def fetch_agmarknet(limit: int = 500, state: str = "Karnataka") -> list[dict]:
-    key = get_settings().datagov_api_key
-    if not key:
-        raise RuntimeError("DATAGOV_API_KEY is not configured")
-    params = {"api-key": key, "format": "json", "limit": limit, "filters[state.keyword]": state}
-    r = httpx.get(API_URL, params=params, timeout=60)
-    r.raise_for_status()
-    return r.json().get("records", [])
 
 
 def normalise_agmarknet_lastweek(
@@ -207,13 +193,3 @@ def run_agmarknet_lastweek_ingestion() -> dict:
         "commodities": list(LASTWEEK_COMMODITIES),
         "date_range": [min(dates).isoformat(), max(dates).isoformat()] if dates else None,
     }
-
-
-def run_agmarknet_ingestion(limit: int = 500) -> dict:
-    raw = fetch_agmarknet(limit)
-    records = [rec for rec in (normalise(x) for x in raw) if rec]
-    stored = upsert_records(records)
-    get_supabase().table("data_sources").update(
-        {"last_synced_at": datetime.utcnow().isoformat()}
-    ).eq("name", SOURCE_NAME).execute()
-    return {"fetched": len(raw), "valid": len(records), "stored": stored, "rejected": len(raw) - len(records)}
